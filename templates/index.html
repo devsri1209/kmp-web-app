@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMP Pattern Searching</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>KMP Pattern Searching</h1>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            placeholder="Enter Text"
+            required
+        ></textarea>
+
+        <input
+            type="text"
+            name="pattern"
+            placeholder="Enter Pattern"
+            required
+        >
+
+        <button type="submit">
+            Search Pattern
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Results</h2>
+
+        <p><strong>Text Length:</strong> {{ result.text_length }}</p>
+
+        <p><strong>Pattern Length:</strong> {{ result.pattern_length }}</p>
+
+        <p><strong>Pattern Count:</strong> {{ result.count }}</p>
+
+        <p><strong>Pattern Found At:</strong>
+            {{ result.positions }}
+        </p>
+
+        <p><strong>LPS Array:</strong>
+            {{ result.lps }}
+        </p>
+
+        <p><strong>Execution Time:</strong>
+            {{ result.execution_time }} sec
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
